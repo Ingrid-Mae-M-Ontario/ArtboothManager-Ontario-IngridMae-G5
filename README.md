@@ -18,7 +18,8 @@ which restores the stock. Sales can only be recorded while the event is Ongoing.
 
 ## Tech stack
 - Django (full stack, Django templates + Bootstrap 5)
-- PostgreSQL (Supabase)
+- PostgreSQL (hosted; Supabase or another managed PostgreSQL provider)
+- Gunicorn and WhiteNoise for production serving
 
 ## How to run
 1. Clone the repository and open the project folder.
@@ -47,6 +48,21 @@ which restores the stock. Sales can only be recorded while the event is Ongoing.
 8. Open <http://127.0.0.1:8000/register/> or <http://127.0.0.1:8000/login/>.
 
 Never commit `.env`; it is excluded by `.gitignore`.
+
+## Deployment
+
+Deployment link: _Add the public HTTPS URL after the production service is deployed._
+
+The Render configuration in `render.yaml` deploys the `main` branch. To deploy:
+
+1. Create a hosted PostgreSQL database (for example, a Supabase project) and copy its connection URL.
+2. Create a Render Web Service connected to this repository, using the `main` branch and the checked-in `render.yaml` settings.
+3. Set `DATABASE_URL` to the hosted database connection URL in the Render dashboard. Render generates `SECRET_KEY`; keep `DEBUG` set to `false`.
+4. Deploy. The build collects static files, and the start command applies migrations before launching Gunicorn.
+5. Confirm the Render hostname is allowed automatically, then open the HTTPS site and verify login, sales recording, and an invalid URL (custom 404).
+6. Create the test users below in the hosted database, then create an ongoing event, add inventory, and assign the assistant to the event.
+
+Do not put database URLs, passwords, or other credentials in this repository. Render's free web service may sleep when idle; open the site before testing.
 
 ## Run automated tests
 
