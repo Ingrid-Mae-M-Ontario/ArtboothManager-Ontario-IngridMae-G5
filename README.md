@@ -9,6 +9,9 @@ Database-driven web app for artists and small merchandise sellers to manage boot
 - Account Feature (PD1): registration, login/logout, role-based dashboards (Owner and Booth Assistant), and user profile.
 - Core Feature (PD2): Sales Recording with automatic stock deduction.
 
+## Documentation
+- [Software Requirements Specification (SRS)](docs/ArtBoothManager-Ontario-IngridMae-G5-SRS.pdf)
+
 ## Core Feature: Sales Recording
 Owners create items and events, assign per-event stock, and record sales.
 Booth Assistants assigned to an event can record sales for it.
@@ -60,7 +63,7 @@ The Render configuration in `render.yaml` deploys the `main` branch. To deploy:
 3. Set `DATABASE_URL` to the hosted database connection URL in the Render dashboard. Render generates `SECRET_KEY`; keep `DEBUG` set to `false`.
 4. Deploy. The build collects static files, and the start command applies migrations before launching Gunicorn.
 5. Confirm the Render hostname is allowed automatically, then open the HTTPS site and verify login, sales recording, and an invalid URL (custom 404).
-6. Create the test users below in the hosted database, then create an ongoing event, add inventory, and assign the assistant to the event.
+6. Create test users with secure, unique credentials in the hosted database, then create an ongoing event, add inventory, and assign the assistant to the event.
 
 Do not put database URLs, passwords, or other credentials in this repository. Render's free web service may sleep when idle; open the site before testing.
 
@@ -78,5 +81,4 @@ python manage.py test booth
 ```
 
 ## Test accounts
-- Owner: owner1 / ArtBooth2026Test
-- Booth Assistant: assistant1 / ArtBooth2026Test
+Test credentials are not published. Create local test accounts through the registration page.
